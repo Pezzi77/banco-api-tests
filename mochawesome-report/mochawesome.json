@@ -1,0 +1,196 @@
+{
+  "stats": {
+    "suites": 4,
+    "tests": 3,
+    "passes": 3,
+    "pending": 0,
+    "failures": 0,
+    "start": "2026-06-23T17:14:42.176Z",
+    "end": "2026-06-23T17:14:42.203Z",
+    "duration": 27,
+    "testsRegistered": 3,
+    "passPercent": 100,
+    "pendingPercent": 0,
+    "other": 0,
+    "hasOther": false,
+    "skipped": 0,
+    "hasSkipped": false
+  },
+  "results": [
+    {
+      "uuid": "da03b2f2-fcc0-4991-8056-cd2c90bb2a36",
+      "title": "",
+      "fullFile": "",
+      "file": "",
+      "beforeHooks": [],
+      "afterHooks": [],
+      "tests": [],
+      "suites": [
+        {
+          "uuid": "50a72e0c-d4cb-48ea-84eb-a7d87d721e86",
+          "title": "",
+          "fullFile": "E:\\Projetos\\banco-api-tests\\test\\login.test.js",
+          "file": "\\test\\login.test.js",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [],
+          "suites": [
+            {
+              "uuid": "e9f0db70-ea21-4c2d-8187-82d5edfc1024",
+              "title": "POST/ login",
+              "fullFile": "E:\\Projetos\\banco-api-tests\\test\\login.test.js",
+              "file": "\\test\\login.test.js",
+              "beforeHooks": [],
+              "afterHooks": [],
+              "tests": [
+                {
+                  "title": "Deve retornar 200 com um token em string quando usar credenciais válidas",
+                  "fullTitle": " POST/ login Deve retornar 200 com um token em string quando usar credenciais válidas",
+                  "timedOut": false,
+                  "duration": 18,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "const resposta = await request ('http://localhost:3000')\n    .post('/login')\n    .set('Content-Type', 'application/json') \n    .send({\n         \"username\": 'julio.lima',\n         \"senha\": '123456'\n       })\n\nexpect(resposta.status).to.equal(200);\nexpect(resposta.body.token).to.be.a('string');",
+                  "err": {},
+                  "uuid": "83a7906c-6a72-41b4-895c-ba696a5aef5d",
+                  "parentUUID": "e9f0db70-ea21-4c2d-8187-82d5edfc1024",
+                  "isHook": false,
+                  "skipped": false
+                }
+              ],
+              "suites": [],
+              "passes": [
+                "83a7906c-6a72-41b4-895c-ba696a5aef5d"
+              ],
+              "failures": [],
+              "pending": [],
+              "skipped": [],
+              "duration": 18,
+              "root": false,
+              "rootEmpty": false,
+              "_timeout": 200000
+            }
+          ],
+          "passes": [],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 0,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 200000
+        },
+        {
+          "uuid": "75365c7e-6714-470e-9450-3103fe63b874",
+          "title": "Transferencias",
+          "fullFile": "E:\\Projetos\\banco-api-tests\\test\\transferencia.test.js",
+          "file": "\\test\\transferencia.test.js",
+          "beforeHooks": [],
+          "afterHooks": [],
+          "tests": [],
+          "suites": [
+            {
+              "uuid": "de44d1b6-23c0-4db1-970e-607147bfa1ae",
+              "title": "POST/ transferencias",
+              "fullFile": "E:\\Projetos\\banco-api-tests\\test\\transferencia.test.js",
+              "file": "\\test\\transferencia.test.js",
+              "beforeHooks": [],
+              "afterHooks": [],
+              "tests": [
+                {
+                  "title": "Deve retornar sucesso com 201 quando o valor da transferencia for igual ou acima de R$10,00",
+                  "fullTitle": "Transferencias POST/ transferencias Deve retornar sucesso com 201 quando o valor da transferencia for igual ou acima de R$10,00",
+                  "timedOut": false,
+                  "duration": 3,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "const respostaLogin = await request ('http://localhost:3000')\n    .post('/login')\n    .set('Content-Type', 'application/json') \n    .send({\n         \"username\": 'julio.lima',\n         \"senha\": '123456'\n    })\n\n           const token = respostaLogin.body.token\nconst resposta = await request ('http://localhost:3000')\n    .post('/transferencias')\n    .set('Content-Type', 'application/json') \n    .set('Authorization', `Bearer ${token}` )\n    .send({\n         contaOrigeM:1,\n         contaDestino:2,\n         valor: 7,\n         token:\"\"\n    })\n    expect(respostaLogin.status).to.equal(200);\n    console.log(respostaLogin.body)",
+                  "err": {},
+                  "uuid": "8c3ad5c6-0691-43dc-9501-4c0d831a7380",
+                  "parentUUID": "de44d1b6-23c0-4db1-970e-607147bfa1ae",
+                  "isHook": false,
+                  "skipped": false
+                },
+                {
+                  "title": "Deve retornar falha com 422 quando o valor da transferencia for abaixo de R$10,00",
+                  "fullTitle": "Transferencias POST/ transferencias Deve retornar falha com 422 quando o valor da transferencia for abaixo de R$10,00",
+                  "timedOut": false,
+                  "duration": 0,
+                  "state": "passed",
+                  "speed": "fast",
+                  "pass": true,
+                  "fail": false,
+                  "pending": false,
+                  "context": null,
+                  "code": "",
+                  "err": {},
+                  "uuid": "10553fa1-891e-45f4-bd21-3b3d1adeee04",
+                  "parentUUID": "de44d1b6-23c0-4db1-970e-607147bfa1ae",
+                  "isHook": false,
+                  "skipped": false
+                }
+              ],
+              "suites": [],
+              "passes": [
+                "8c3ad5c6-0691-43dc-9501-4c0d831a7380",
+                "10553fa1-891e-45f4-bd21-3b3d1adeee04"
+              ],
+              "failures": [],
+              "pending": [],
+              "skipped": [],
+              "duration": 3,
+              "root": false,
+              "rootEmpty": false,
+              "_timeout": 200000
+            }
+          ],
+          "passes": [],
+          "failures": [],
+          "pending": [],
+          "skipped": [],
+          "duration": 0,
+          "root": false,
+          "rootEmpty": false,
+          "_timeout": 200000
+        }
+      ],
+      "passes": [],
+      "failures": [],
+      "pending": [],
+      "skipped": [],
+      "duration": 0,
+      "root": true,
+      "rootEmpty": true,
+      "_timeout": 200000
+    }
+  ],
+  "meta": {
+    "mocha": {
+      "version": "11.7.6"
+    },
+    "mochawesome": {
+      "options": {
+        "quiet": false,
+        "reportFilename": "mochawesome",
+        "saveHtml": true,
+        "saveJson": true,
+        "consoleReporter": "spec",
+        "useInlineDiffs": false,
+        "code": true
+      },
+      "version": "7.1.4"
+    },
+    "marge": {
+      "options": null,
+      "version": "6.3.2"
+    }
+  }
+}
