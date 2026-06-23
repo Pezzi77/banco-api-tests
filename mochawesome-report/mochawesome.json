@@ -2,14 +2,14 @@
   "stats": {
     "suites": 4,
     "tests": 3,
-    "passes": 3,
+    "passes": 2,
     "pending": 0,
-    "failures": 0,
-    "start": "2026-06-23T17:34:47.580Z",
-    "end": "2026-06-23T17:34:47.612Z",
-    "duration": 32,
+    "failures": 1,
+    "start": "2026-06-23T18:06:06.034Z",
+    "end": "2026-06-23T18:06:06.072Z",
+    "duration": 38,
     "testsRegistered": 3,
-    "passPercent": 100,
+    "passPercent": 66.66666666666666,
     "pendingPercent": 0,
     "other": 0,
     "hasOther": false,
@@ -18,7 +18,7 @@
   },
   "results": [
     {
-      "uuid": "68341cc1-9f94-43c0-9850-3f9e9ad73b03",
+      "uuid": "80a6e748-2472-4164-a3cb-bedd265da84b",
       "title": "",
       "fullFile": "",
       "file": "",
@@ -27,7 +27,7 @@
       "tests": [],
       "suites": [
         {
-          "uuid": "62acef7a-b1c1-4f2c-9e40-04a60abcfd3e",
+          "uuid": "29e154e0-d9ef-45e6-99e1-54650f09af5e",
           "title": "",
           "fullFile": "E:\\Projetos\\banco-api-tests\\test\\login.test.js",
           "file": "\\test\\login.test.js",
@@ -36,7 +36,7 @@
           "tests": [],
           "suites": [
             {
-              "uuid": "3e8a85c8-5392-4f4b-96b1-3444982ea5ba",
+              "uuid": "99c0cfbc-2b0e-497e-a038-e1c2fcb022b7",
               "title": "POST/ login",
               "fullFile": "E:\\Projetos\\banco-api-tests\\test\\login.test.js",
               "file": "\\test\\login.test.js",
@@ -47,7 +47,7 @@
                   "title": "Deve retornar 200 com um token em string quando usar credenciais válidas",
                   "fullTitle": " POST/ login Deve retornar 200 com um token em string quando usar credenciais válidas",
                   "timedOut": false,
-                  "duration": 23,
+                  "duration": 26,
                   "state": "passed",
                   "speed": "fast",
                   "pass": true,
@@ -56,20 +56,20 @@
                   "context": null,
                   "code": "const resposta = await request (process.env.BASE_URL)\n    .post('/login')\n    .set('Content-Type', 'application/json') \n    .send({\n         \"username\": 'julio.lima',\n         \"senha\": '123456'\n       })\n\nexpect(resposta.status).to.equal(200);\nexpect(resposta.body.token).to.be.a('string');",
                   "err": {},
-                  "uuid": "b8335b4c-c6fd-4b50-bb6b-2e7420203635",
-                  "parentUUID": "3e8a85c8-5392-4f4b-96b1-3444982ea5ba",
+                  "uuid": "3d9f6912-1d83-400a-9bdc-edfdb63b9257",
+                  "parentUUID": "99c0cfbc-2b0e-497e-a038-e1c2fcb022b7",
                   "isHook": false,
                   "skipped": false
                 }
               ],
               "suites": [],
               "passes": [
-                "b8335b4c-c6fd-4b50-bb6b-2e7420203635"
+                "3d9f6912-1d83-400a-9bdc-edfdb63b9257"
               ],
               "failures": [],
               "pending": [],
               "skipped": [],
-              "duration": 23,
+              "duration": 26,
               "root": false,
               "rootEmpty": false,
               "_timeout": 200000
@@ -85,7 +85,7 @@
           "_timeout": 200000
         },
         {
-          "uuid": "73899892-87f7-4b59-9963-41c9b0ad0d68",
+          "uuid": "4dee2fc4-396b-4211-aee8-3fc786fd2bee",
           "title": "Transferencias",
           "fullFile": "E:\\Projetos\\banco-api-tests\\test\\transferencia.test.js",
           "file": "\\test\\transferencia.test.js",
@@ -94,7 +94,7 @@
           "tests": [],
           "suites": [
             {
-              "uuid": "001ac455-bc98-4c38-91a6-b0a356b18c13",
+              "uuid": "416b688b-d9d3-4bb9-8cfc-4063033967f3",
               "title": "POST/ transferencias",
               "fullFile": "E:\\Projetos\\banco-api-tests\\test\\transferencia.test.js",
               "file": "\\test\\transferencia.test.js",
@@ -106,16 +106,20 @@
                   "fullTitle": "Transferencias POST/ transferencias Deve retornar sucesso com 201 quando o valor da transferencia for igual ou acima de R$10,00",
                   "timedOut": false,
                   "duration": 5,
-                  "state": "passed",
-                  "speed": "fast",
-                  "pass": true,
-                  "fail": false,
+                  "state": "failed",
+                  "speed": null,
+                  "pass": false,
+                  "fail": true,
                   "pending": false,
                   "context": null,
-                  "code": "const respostaLogin = await request (process.env.BASE_URL)\n    .post('/login')\n    .set('Content-Type', 'application/json') \n    .send({\n         \"username\": 'julio.lima',\n         \"senha\": '123456'\n    })\n\n           const token = respostaLogin.body.token\nconst resposta = await request (process.env.BASE_URL)\n    .post('/transferencias')\n    .set('Content-Type', 'application/json') \n    .set('Authorization', `Bearer ${token}` )\n    .send({\n         contaOrigeM:1,\n         contaDestino:2,\n         valor: 7,\n         token:\"\"\n    })\n    expect(respostaLogin.status).to.equal(200);\n    console.log(respostaLogin.body)",
-                  "err": {},
-                  "uuid": "53bc187e-a46f-4c07-bcaa-bb1d79f9199a",
-                  "parentUUID": "001ac455-bc98-4c38-91a6-b0a356b18c13",
+                  "code": "const token = await obterToken('julio.lima')\nconst resposta = await request(process.env.BASE_URL)\n    .post('/transferencias')\n    .set('Content-Type', 'application/json')\n    .set('Authorization', `Bearer ${token}`)\n    .send({\n        contaOrigem: 1,\n        contaDestino: 2,\n        valor: 10,\n        token: token\n    })\nexpect(resposta.status).to.equal(201)\nconsole.log(resposta.body)",
+                  "err": {
+                    "message": "AssertionError: expected 401 to equal 201",
+                    "estack": "AssertionError: expected 401 to equal 201\n    at Context.<anonymous> (test\\transferencia.test.js:21:40)\n    at process.processTicksAndRejections (node:internal/process/task_queues:104:5)",
+                    "diff": "- 401\n+ 201\n"
+                  },
+                  "uuid": "2fa3904b-8eb9-4652-9fc3-a9c949135bbf",
+                  "parentUUID": "416b688b-d9d3-4bb9-8cfc-4063033967f3",
                   "isHook": false,
                   "skipped": false
                 },
@@ -123,30 +127,31 @@
                   "title": "Deve retornar falha com 422 quando o valor da transferencia for abaixo de R$10,00",
                   "fullTitle": "Transferencias POST/ transferencias Deve retornar falha com 422 quando o valor da transferencia for abaixo de R$10,00",
                   "timedOut": false,
-                  "duration": 0,
+                  "duration": 2,
                   "state": "passed",
                   "speed": "fast",
                   "pass": true,
                   "fail": false,
                   "pending": false,
                   "context": null,
-                  "code": "",
+                  "code": "const token = await obterToken('julio.lima')",
                   "err": {},
-                  "uuid": "d19197fd-47c6-4032-aee6-9ad10836ad70",
-                  "parentUUID": "001ac455-bc98-4c38-91a6-b0a356b18c13",
+                  "uuid": "a71cfa2e-564d-4fff-be7f-2cadbdf2c251",
+                  "parentUUID": "416b688b-d9d3-4bb9-8cfc-4063033967f3",
                   "isHook": false,
                   "skipped": false
                 }
               ],
               "suites": [],
               "passes": [
-                "53bc187e-a46f-4c07-bcaa-bb1d79f9199a",
-                "d19197fd-47c6-4032-aee6-9ad10836ad70"
+                "a71cfa2e-564d-4fff-be7f-2cadbdf2c251"
               ],
-              "failures": [],
+              "failures": [
+                "2fa3904b-8eb9-4652-9fc3-a9c949135bbf"
+              ],
               "pending": [],
               "skipped": [],
-              "duration": 5,
+              "duration": 7,
               "root": false,
               "rootEmpty": false,
               "_timeout": 200000
