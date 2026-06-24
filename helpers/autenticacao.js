@@ -8,7 +8,7 @@ const obterToken = async (usuario, senha) => {
             .set('Content-Type', 'application/json') 
             .send(bodyLogin)
     
-              return respostaLogin.body.token
+    return respostaLogin.body.token
 }
 
 module.exports = {
